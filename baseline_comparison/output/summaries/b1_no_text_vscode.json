@@ -1,0 +1,275 @@
+{
+ "baseline": "b1_no_text",
+ "project": "vscode",
+ "use_text": false,
+ "keep_mislinked": false,
+ "tuned": true,
+ "split": {
+  "train": {
+   "n": 11157,
+   "positives": 619,
+   "from": "2015-11-14 05:42:24+00:00",
+   "to": "2021-02-11 15:18:40+00:00"
+  },
+  "val": {
+   "n": 3719,
+   "positives": 297,
+   "from": "2021-02-11 17:28:42+00:00",
+   "to": "2022-08-29 21:59:20+00:00"
+  },
+  "test": {
+   "n": 3719,
+   "positives": 257,
+   "from": "2022-08-29 22:33:03+00:00",
+   "to": "2026-11-05 08:39:46+00:00"
+  }
+ },
+ "autospearman": {
+  "selected": [
+   "month_day",
+   "day_of_year",
+   "description_size",
+   "n_comments",
+   "time_days",
+   "n_files",
+   "reporter_experience",
+   "fixer_experience"
+  ],
+  "dropped": {
+   "priority": "constant",
+   "priority_changed": "constant",
+   "month": "spearman |rho|=1.00 with day_of_year",
+   "comment_size": "spearman |rho|=0.97 with n_comments"
+  }
+ },
+ "n_encoded_features": 426,
+ "models": {
+  "rf": {
+   "params": {
+    "criterion": "gini",
+    "min_samples_split": 0.01977101063591879,
+    "n_estimators": 103
+   },
+   "val_auc": 0.5506575594243625,
+   "test_unweighted": {
+    "threshold": 0.3131337814406293,
+    "precision": 0.08077304261645193,
+    "recall": 0.6342412451361867,
+    "f1": 0.1432967032967033,
+    "mcc": 0.050109200998764925,
+    "false_alarm_rate": 0.5358174465626805,
+    "auc": 0.5616240359478226,
+    "tp": 163,
+    "fp": 1855,
+    "fn": 94,
+    "tn": 1607
+   },
+   "seconds": 26.1
+  },
+  "gb": {
+   "params": {
+    "min_samples_leaf": 1,
+    "n_estimators": 132
+   },
+   "val_auc": 0.5514948825878107,
+   "test_unweighted": {
+    "threshold": 0.21672307074179978,
+    "precision": 0.0918785890073831,
+    "recall": 0.4357976653696498,
+    "f1": 0.15176151761517614,
+    "mcc": 0.06269993318436792,
+    "false_alarm_rate": 0.3197573656845754,
+    "auc": 0.5610114933227234,
+    "tp": 112,
+    "fp": 1107,
+    "fn": 145,
+    "tn": 2355
+   },
+   "seconds": 745.1
+  },
+  "lr": {
+   "params": {
+    "C": 10,
+    "penalty": "l2",
+    "tol": 0.0645994113066656
+   },
+   "val_auc": 0.5212922129929728,
+   "test_unweighted": {
+    "threshold": 0.4819876548163178,
+    "precision": 0.07455429497568881,
+    "recall": 0.35797665369649806,
+    "f1": 0.12340710932260228,
+    "mcc": 0.015141288060474848,
+    "false_alarm_rate": 0.3298671288272675,
+    "auc": 0.5155585826775193,
+    "tp": 92,
+    "fp": 1142,
+    "fn": 165,
+    "tn": 2320
+   },
+   "seconds": 14.2
+  },
+  "ada": {
+   "params": {
+    "n_estimators": 108
+   },
+   "val_auc": 0.5326861051583436,
+   "test_unweighted": {
+    "threshold": 0.4729484402936742,
+    "precision": 0.08323207776427703,
+    "recall": 0.5330739299610895,
+    "f1": 0.1439831844456122,
+    "mcc": 0.04963363046028572,
+    "false_alarm_rate": 0.4358752166377816,
+    "auc": 0.5506544652671472,
+    "tp": 137,
+    "fp": 1509,
+    "fn": 120,
+    "tn": 1953
+   },
+   "seconds": 386.4
+  },
+  "nb": {
+   "params": {
+    "alpha": 0.9646627605010293
+   },
+   "val_auc": 0.5215765683328513,
+   "test_unweighted": {
+    "threshold": 0.6007785631586904,
+    "precision": 0.06829896907216494,
+    "recall": 0.20622568093385213,
+    "f1": 0.10261374636979671,
+    "mcc": -0.0016310484884599049,
+    "false_alarm_rate": 0.20883882149046792,
+    "auc": 0.5122396131877618,
+    "tp": 53,
+    "fp": 723,
+    "fn": 204,
+    "tn": 2739
+   },
+   "seconds": 11.5
+  },
+  "dt": {
+   "params": {
+    "criterion": "entropy",
+    "min_samples_split": 0.2173338040699475,
+    "splitter": "best"
+   },
+   "val_auc": 0.5615339051925843,
+   "test_unweighted": {
+    "threshold": 0.5,
+    "precision": 0.11145510835913312,
+    "recall": 0.2801556420233463,
+    "f1": 0.15946843853820597,
+    "mcc": 0.07655784709095144,
+    "false_alarm_rate": 0.1658001155401502,
+    "auc": 0.5455360815704469,
+    "tp": 72,
+    "fp": 574,
+    "fn": 185,
+    "tn": 2888
+   },
+   "seconds": 17.1
+  },
+  "knn": {
+   "params": {
+    "metric": "minkowski",
+    "n_neighbors": 21,
+    "p": 1,
+    "weights": "distance"
+   },
+   "val_auc": 0.46618828062428297,
+   "test_unweighted": {
+    "threshold": 0.0,
+    "precision": 0.0691045980102178,
+    "recall": 1.0,
+    "f1": 0.12927565392354123,
+    "mcc": 0.0,
+    "false_alarm_rate": 1.0,
+    "auc": 0.5002568183299728,
+    "tp": 257,
+    "fp": 3462,
+    "fn": 0,
+    "tn": 0
+   },
+   "seconds": 303.8
+  }
+ },
+ "best_model_by_val_auc": "dt",
+ "permutation_importance": {
+  "model": "dt",
+  "data": "test",
+  "ranking": [
+   {
+    "feature": "fixer_experience",
+    "auc_drop_mean": 0.03701257904047729,
+    "auc_drop_std": 0.011723846127257909
+   },
+   {
+    "feature": "n_comments",
+    "auc_drop_mean": 0.022985071942850356,
+    "auc_drop_std": 0.011775719326012244
+   },
+   {
+    "feature": "component",
+    "auc_drop_mean": 0.0078655530754136,
+    "auc_drop_std": 0.006133390115077056
+   },
+   {
+    "feature": "n_files",
+    "auc_drop_mean": 0.00766318922284639,
+    "auc_drop_std": 0.007483360838437893
+   },
+   {
+    "feature": "fixer",
+    "auc_drop_mean": 0.006235346744083115,
+    "auc_drop_std": 0.00461183248445015
+   },
+   {
+    "feature": "time_days",
+    "auc_drop_mean": 0.0013754110779176875,
+    "auc_drop_std": 0.005754752336900621
+   },
+   {
+    "feature": "reporter_experience",
+    "auc_drop_mean": 0.0,
+    "auc_drop_std": 0.0
+   },
+   {
+    "feature": "weekday",
+    "auc_drop_mean": 0.0,
+    "auc_drop_std": 0.0
+   },
+   {
+    "feature": "time_of_day",
+    "auc_drop_mean": 0.0,
+    "auc_drop_std": 0.0
+   },
+   {
+    "feature": "last_status",
+    "auc_drop_mean": 0.0,
+    "auc_drop_std": 0.0
+   },
+   {
+    "feature": "reporter",
+    "auc_drop_mean": -0.00012194655930874987,
+    "auc_drop_std": 0.0
+   },
+   {
+    "feature": "day_of_year",
+    "auc_drop_mean": -0.0004084928753986805,
+    "auc_drop_std": 0.008784859512239337
+   },
+   {
+    "feature": "month_day",
+    "auc_drop_mean": -0.0025422204838749128,
+    "auc_drop_std": 0.0030540017319975027
+   },
+   {
+    "feature": "description_size",
+    "auc_drop_mean": -0.005712381453333226,
+    "auc_drop_std": 0.007206920987745012
+   }
+  ]
+ }
+}

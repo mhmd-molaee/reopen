@@ -1,0 +1,172 @@
+{
+ "baseline": "b2",
+ "project": "cassandra",
+ "keep_mislinked": false,
+ "tuned": true,
+ "split": {
+  "train": {
+   "n": 743,
+   "positives": 56,
+   "from": "2020-01-17 13:48:05+00:00",
+   "to": "2023-02-17 14:42:03+00:00"
+  },
+  "val": {
+   "n": 313,
+   "positives": 19,
+   "from": "2023-02-17 15:36:42+00:00",
+   "to": "2024-01-23 13:24:06+00:00"
+  },
+  "test": {
+   "n": 307,
+   "positives": 8,
+   "from": "2024-01-25 09:12:48+00:00",
+   "to": "2025-04-17 18:59:53+00:00"
+  }
+ },
+ "autospearman": {
+  "selected": [
+   "month_day",
+   "month",
+   "priority",
+   "description_size",
+   "comment_size",
+   "priority_changed",
+   "time_days",
+   "n_files",
+   "reporter_experience",
+   "fixer_experience"
+  ],
+  "dropped": {
+   "day_of_year": "spearman |rho|=1.00 with month",
+   "n_comments": "spearman |rho|=0.90 with comment_size"
+  }
+ },
+ "n_features": {
+  "metadata": 118,
+  "title_description": 1757,
+  "comment": 3471
+ },
+ "models": {
+  "lr": {
+   "params": {
+    "C": 1.3116515715358086,
+    "penalty": "l1"
+   },
+   "val_auc": 0.5105621195846759,
+   "test_unweighted": {
+    "threshold": 0.4784665454783989,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "mcc": -0.06778990270029979,
+    "false_alarm_rate": 0.1505016722408027,
+    "auc": 0.4862040133779264,
+    "tp": 0,
+    "fp": 45,
+    "fn": 8,
+    "tn": 254
+   }
+  }
+ },
+ "coefficients": {
+  "file": "D:\\projects\\DS\\baseline_comparison\\output\\coefficients\\b2_cassandra.csv",
+  "n_nonzero_words": 50
+ },
+ "permutation_importance": {
+  "model": "lr",
+  "data": "test",
+  "ranking": [
+   {
+    "feature": "reporter",
+    "auc_drop_mean": 0.06534280936454848,
+    "auc_drop_std": 0.025314606676647904
+   },
+   {
+    "feature": "comment_text",
+    "auc_drop_mean": 0.01095317725752507,
+    "auc_drop_std": 0.05689423033762646
+   },
+   {
+    "feature": "month_day",
+    "auc_drop_mean": 0.00886287625418058,
+    "auc_drop_std": 0.0054115789716670136
+   },
+   {
+    "feature": "last_status",
+    "auc_drop_mean": 0.004849498327759166,
+    "auc_drop_std": 0.010616095320277526
+   },
+   {
+    "feature": "fixer",
+    "auc_drop_mean": 0.003135451505016695,
+    "auc_drop_std": 0.04302538206526927
+   },
+   {
+    "feature": "priority",
+    "auc_drop_mean": 0.0,
+    "auc_drop_std": 0.0
+   },
+   {
+    "feature": "description_size",
+    "auc_drop_mean": 0.0,
+    "auc_drop_std": 0.0
+   },
+   {
+    "feature": "time_days",
+    "auc_drop_mean": 0.0,
+    "auc_drop_std": 0.0
+   },
+   {
+    "feature": "n_files",
+    "auc_drop_mean": 0.0,
+    "auc_drop_std": 0.0
+   },
+   {
+    "feature": "reporter_experience",
+    "auc_drop_mean": 0.0,
+    "auc_drop_std": 0.0
+   },
+   {
+    "feature": "fixer_experience",
+    "auc_drop_mean": -0.0004598662207357995,
+    "auc_drop_std": 0.0008858536831277983
+   },
+   {
+    "feature": "weekday",
+    "auc_drop_mean": -0.0005016722408026974,
+    "auc_drop_std": 0.0072066594420623666
+   },
+   {
+    "feature": "time_of_day",
+    "auc_drop_mean": -0.0007943143812709219,
+    "auc_drop_std": 0.00829288560490387
+   },
+   {
+    "feature": "priority_changed",
+    "auc_drop_mean": -0.004347826086956547,
+    "auc_drop_std": 0.0037401788037366257
+   },
+   {
+    "feature": "comment_size",
+    "auc_drop_mean": -0.006103678929765916,
+    "auc_drop_std": 0.028523350146197782
+   },
+   {
+    "feature": "month",
+    "auc_drop_mean": -0.026086956521739126,
+    "auc_drop_std": 0.009610293839222628
+   },
+   {
+    "feature": "component",
+    "auc_drop_mean": -0.052884615384615405,
+    "auc_drop_std": 0.050150934506959524
+   },
+   {
+    "feature": "title_description_text",
+    "auc_drop_mean": -0.09163879598662208,
+    "auc_drop_std": 0.042379758706890605
+   }
+  ]
+ },
+ "seconds": 18.8
+}

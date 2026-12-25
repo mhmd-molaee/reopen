@@ -1,0 +1,52 @@
+{
+ "project": "hbase",
+ "protocol": "cv 10x10 stratified",
+ "bugs_only": false,
+ "tuned": false,
+ "n": 3170,
+ "positives": 183,
+ "models": {
+  "rf": {
+   "auc_mean": 0.587261384908629,
+   "auc_median": 0.5847071284752701,
+   "auc_std": 0.06296762201732979,
+   "acceptable(mean>=0.7)": false
+  },
+  "gb": {
+   "auc_mean": 0.5822163878548549,
+   "auc_median": 0.5830546265328875,
+   "auc_std": 0.06804414157244196,
+   "acceptable(mean>=0.7)": false
+  },
+  "lr": {
+   "auc_mean": 0.600116354592496,
+   "auc_median": 0.6029560247727126,
+   "auc_std": 0.059337119894456225,
+   "acceptable(mean>=0.7)": false
+  },
+  "ada": {
+   "auc_mean": 0.599549488325424,
+   "auc_median": 0.5943887030843553,
+   "auc_std": 0.06438114023536039,
+   "acceptable(mean>=0.7)": false
+  },
+  "nb": {
+   "auc_mean": 0.5773042374328601,
+   "auc_median": 0.577312472295041,
+   "auc_std": 0.05561648157542718,
+   "acceptable(mean>=0.7)": false
+  },
+  "dt": {
+   "auc_mean": 0.5121882835244607,
+   "auc_median": 0.5014570823030731,
+   "auc_std": 0.046147305103015956,
+   "acceptable(mean>=0.7)": false
+  },
+  "knn": {
+   "auc_mean": 0.5094697134672256,
+   "auc_median": 0.5148087066521174,
+   "auc_std": 0.060802620555603,
+   "acceptable(mean>=0.7)": false
+  }
+ }
+}

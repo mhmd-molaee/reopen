@@ -1,0 +1,37 @@
+# Data, clones and drafts (large or regenerable; see README)
+data/
+repos/
+gitbugs/
+paper/
+reports/
+
+# Documents: every PDF and Markdown file except the README
+*.pdf
+*.md
+!README.md
+!rq2/*.md
+
+# Credentials
+reopen_data/local_settings.py
+.env
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+
+reopen-dataset/
+.pytest_cache/
+.coverage
+
+results/rq2/packets

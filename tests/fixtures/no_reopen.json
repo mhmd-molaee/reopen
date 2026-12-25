@@ -1,0 +1,26 @@
+{
+  "instance_id": "cassandra-covered-fix",
+  "project": "cassandra",
+  "language": "Java",
+  "mode": "rag",
+  "fix_type": "direct_push",
+  "ground_truth": 0,
+  "sample_weight": 1.0,
+  "is_patch_truncated": false,
+  "user_prompt": "## Bug report\n[R1] CASSANDRA-15234. After a memtable flush, the counter cache still returns the pre-flush value. Readers then increment from a stale total. Flush must drop the cache entry for the flushed partition.\n\n## Comments before t*\nNone.\n\n## Patch\n[H1:12-30] src/java/.../CounterCache.java\n12: public void onFlush(PartitionUpdate update) {\n18:-  // cache left untouched\n19:+  invalidate(update.partitionKey());\n30: }\n[H2:70-92] test/.../CounterCacheTest.java\n70: @Test\n71: public void flushDropsStaleCounter() {\n74:   cache.put(key, before);\n78:   cache.onFlush(flushed);\n84:   assertEquals(after, cache.get(key));\n92: }\nThe assertion compares the value read after flush with the post-flush total.\n\n## Repository context\n[S1:100-118] src/java/.../CounterCacheReader.java (unmodified reader)\n100: public long read(PartitionKey key) {\n108:   Long cached = cache.get(key);\n112:   return cached == null ? readFromMemtable(key) : cached;\n118: }\nUNIQUE_COVERED_READER The reader trusts the cache. After [H1] the entry is gone, so the reader takes the memtable path. [H2] asserts that path.\n",
+  "valid_evidence": {
+    "R1": null,
+    "H1": [
+      12,
+      30
+    ],
+    "H2": [
+      70,
+      92
+    ],
+    "S1": [
+      100,
+      118
+    ]
+  }
+}

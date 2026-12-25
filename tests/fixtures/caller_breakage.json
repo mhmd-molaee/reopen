@@ -1,0 +1,22 @@
+{
+  "instance_id": "spark-caller-breakage",
+  "project": "spark",
+  "language": "Scala",
+  "mode": "rag",
+  "fix_type": "pr",
+  "ground_truth": 1,
+  "sample_weight": 1.0,
+  "is_patch_truncated": false,
+  "user_prompt": "## Bug report\n[R1] SPARK-30421. LocalRelation throws a raw NullPointerException when collect() runs on an empty relation. The job should fail with a controlled IllegalArgumentException that names the relation, or it should return an empty result. The reporter's stack ends in LocalRelation.compute.\n\n## Comments before t*\nNone.\n\n## Patch\n[H1:10-28] sql/catalyst/.../LocalRelation.scala\n10: override def compute(): InternalRow = {\n18:   if (data.isEmpty) {\n19:-    throw new NullPointerException()\n20:+    throw new IllegalArgumentException(s\"empty relation ${output.mkString(\",\")}\")\n21:   }\n28: }\n\n## Repository context\n[S1:40-55] sql/core/.../CollectLimitExec.scala (unmodified caller of LocalRelation.compute)\n40: protected override def doExecute(): RDD[InternalRow] = {\n41:   child.execute().mapPartitions { rows =>\n42:     val batch = rows.toArray\n43:     if (batch.length > limit) {\n44:       throw new SparkException(\"limit exceeded\")\n45:     }\n46:     batch.iterator\n47:   }\n48: }\n55: }\nCollectLimitExec.doExecute calls the child and only handles SparkException. It does not catch IllegalArgumentException. The patch contains no test hunk.\n",
+  "valid_evidence": {
+    "R1": null,
+    "H1": [
+      10,
+      28
+    ],
+    "S1": [
+      40,
+      55
+    ]
+  }
+}

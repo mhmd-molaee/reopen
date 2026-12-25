@@ -1,0 +1,18 @@
+requests>=2.31
+pandas>=2.0
+tqdm>=4.60
+# baselines/
+scipy>=1.10
+scikit-learn>=1.4
+imbalanced-learn>=0.12
+nltk>=3.8
+# context/
+numpy>=1.26
+torch>=2.6
+transformers>=4.48
+tree-sitter>=0.25
+tree-sitter-language-pack>=0.9
+# predictor/
+pydantic>=2.6
+# tests/
+pytest>=8.0

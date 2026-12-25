@@ -1,0 +1,167 @@
+{
+ "baseline": "b2",
+ "project": "hadoop",
+ "keep_mislinked": false,
+ "tuned": true,
+ "split": {
+  "train": {
+   "n": 686,
+   "positives": 70,
+   "from": "2020-01-08 11:46:54+00:00",
+   "to": "2022-08-15 22:25:58+00:00"
+  },
+  "val": {
+   "n": 256,
+   "positives": 15,
+   "from": "2022-08-17 08:50:49+00:00",
+   "to": "2023-10-12 15:21:26+00:00"
+  },
+  "test": {
+   "n": 251,
+   "positives": 20,
+   "from": "2023-10-12 16:47:44+00:00",
+   "to": "2025-02-18 06:16:37+00:00"
+  }
+ },
+ "autospearman": {
+  "selected": [
+   "month_day",
+   "month",
+   "priority",
+   "description_size",
+   "n_comments",
+   "priority_changed",
+   "time_days",
+   "n_files",
+   "fixer_experience"
+  ],
+  "dropped": {
+   "day_of_year": "spearman |rho|=1.00 with month",
+   "comment_size": "spearman |rho|=0.96 with n_comments",
+   "reporter_experience": "spearman |rho|=0.75 with fixer_experience"
+  }
+ },
+ "n_features": {
+  "metadata": 88,
+  "title_description": 1485,
+  "comment": 1418
+ },
+ "models": {
+  "lr": {
+   "params": {
+    "C": 11.503861485898588,
+    "penalty": "l1"
+   },
+   "val_auc": 0.6157676348547718,
+   "test_unweighted": {
+    "threshold": 0.890081406190423,
+    "precision": 0.25,
+    "recall": 0.05,
+    "f1": 0.08333333333333333,
+    "mcc": 0.08003807785106978,
+    "false_alarm_rate": 0.012987012987012988,
+    "auc": 0.5924242424242424,
+    "tp": 1,
+    "fp": 3,
+    "fn": 19,
+    "tn": 228
+   }
+  }
+ },
+ "coefficients": {
+  "file": "D:\\projects\\DS\\baseline_comparison\\output\\coefficients\\b2_hadoop.csv",
+  "n_nonzero_words": 145
+ },
+ "permutation_importance": {
+  "model": "lr",
+  "data": "test",
+  "ranking": [
+   {
+    "feature": "title_description_text",
+    "auc_drop_mean": 0.05175324675324672,
+    "auc_drop_std": 0.05501587583556573
+   },
+   {
+    "feature": "last_status",
+    "auc_drop_mean": 0.021774891774891714,
+    "auc_drop_std": 0.01183220708138207
+   },
+   {
+    "feature": "weekday",
+    "auc_drop_mean": 0.020562770562770515,
+    "auc_drop_std": 0.012057656507465101
+   },
+   {
+    "feature": "component",
+    "auc_drop_mean": 0.016450216450216448,
+    "auc_drop_std": 0.028641361351511237
+   },
+   {
+    "feature": "time_of_day",
+    "auc_drop_mean": 0.014177489177489155,
+    "auc_drop_std": 0.022960512112555974
+   },
+   {
+    "feature": "time_days",
+    "auc_drop_mean": 0.003398268398268378,
+    "auc_drop_std": 0.019951978949230967
+   },
+   {
+    "feature": "description_size",
+    "auc_drop_mean": 0.0016233766233765823,
+    "auc_drop_std": 0.0011299033018301607
+   },
+   {
+    "feature": "reporter",
+    "auc_drop_mean": 0.0013636363636363447,
+    "auc_drop_std": 0.0074642693165240205
+   },
+   {
+    "feature": "fixer",
+    "auc_drop_mean": 0.001038961038960995,
+    "auc_drop_std": 0.012124613004658513
+   },
+   {
+    "feature": "month_day",
+    "auc_drop_mean": 0.00015151515151512474,
+    "auc_drop_std": 0.0007501178983187488
+   },
+   {
+    "feature": "n_comments",
+    "auc_drop_mean": 0.0,
+    "auc_drop_std": 0.0
+   },
+   {
+    "feature": "n_files",
+    "auc_drop_mean": 0.0,
+    "auc_drop_std": 0.0
+   },
+   {
+    "feature": "fixer_experience",
+    "auc_drop_mean": 0.0,
+    "auc_drop_std": 0.0
+   },
+   {
+    "feature": "priority_changed",
+    "auc_drop_mean": -0.00015151515151521356,
+    "auc_drop_std": 0.00043344122066017835
+   },
+   {
+    "feature": "month",
+    "auc_drop_mean": -0.00021645021645021466,
+    "auc_drop_std": 0.001945645459241926
+   },
+   {
+    "feature": "priority",
+    "auc_drop_mean": -0.0007792207792208128,
+    "auc_drop_std": 0.00218432481585157
+   },
+   {
+    "feature": "comment_text",
+    "auc_drop_mean": -0.0008008658008658243,
+    "auc_drop_std": 0.028459384465538643
+   }
+  ]
+ },
+ "seconds": 7.9
+}

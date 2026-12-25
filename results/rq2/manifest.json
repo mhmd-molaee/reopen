@@ -1,0 +1,385 @@
+{
+  "seed": 0,
+  "n_reported": 36,
+  "n_overlap": 12,
+  "n_unique_per_rater": 6,
+  "raters": [
+    "amir",
+    "mohammad",
+    "zeynep",
+    "nikan"
+  ],
+  "results_dir": "/Users/amir/Documents/misc/Risk-Reopen-Prediction/results/predictor/test",
+  "frame": {
+    "spark": {
+      "reopened_in_result_file": 42,
+      "excluded_spark_reverts": 9,
+      "flagged_and_failed": 10
+    },
+    "hbase": {
+      "reopened_in_result_file": 39,
+      "excluded_spark_reverts": 0,
+      "flagged_and_failed": 22
+    },
+    "hadoop": {
+      "reopened_in_result_file": 21,
+      "excluded_spark_reverts": 0,
+      "flagged_and_failed": 12
+    },
+    "cassandra": {
+      "reopened_in_result_file": 8,
+      "excluded_spark_reverts": 0,
+      "flagged_and_failed": 3
+    },
+    "vscode": {
+      "reopened_in_result_file": 257,
+      "excluded_spark_reverts": 0,
+      "flagged_and_failed": 116
+    }
+  },
+  "reported_by_project": {
+    "spark": 3,
+    "hbase": 6,
+    "hadoop": 4,
+    "cassandra": 2,
+    "vscode": 21
+  },
+  "overlap": [
+    "RQ2-35",
+    "RQ2-23",
+    "RQ2-03",
+    "RQ2-31",
+    "RQ2-20",
+    "RQ2-28",
+    "RQ2-24",
+    "RQ2-18",
+    "RQ2-34",
+    "RQ2-11",
+    "RQ2-12",
+    "RQ2-19"
+  ],
+  "unique": {
+    "amir": [
+      "RQ2-06",
+      "RQ2-02",
+      "RQ2-10",
+      "RQ2-33",
+      "RQ2-36",
+      "RQ2-30"
+    ],
+    "mohammad": [
+      "RQ2-22",
+      "RQ2-14",
+      "RQ2-27",
+      "RQ2-01",
+      "RQ2-29",
+      "RQ2-04"
+    ],
+    "zeynep": [
+      "RQ2-07",
+      "RQ2-26",
+      "RQ2-13",
+      "RQ2-21",
+      "RQ2-16",
+      "RQ2-15"
+    ],
+    "nikan": [
+      "RQ2-25",
+      "RQ2-32",
+      "RQ2-08",
+      "RQ2-17",
+      "RQ2-05",
+      "RQ2-09"
+    ]
+  },
+  "reported": [
+    {
+      "case_id": "RQ2-01",
+      "instance_id": "hadoop-HADOOP-19045",
+      "project": "hadoop",
+      "key": "HADOOP-19045",
+      "url": "https://issues.apache.org/jira/browse/HADOOP-19045",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-02",
+      "instance_id": "cassandra-CASSANDRA-19986",
+      "project": "cassandra",
+      "key": "CASSANDRA-19986",
+      "url": "https://issues.apache.org/jira/browse/CASSANDRA-19986",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-03",
+      "instance_id": "hadoop-HADOOP-19243",
+      "project": "hadoop",
+      "key": "HADOOP-19243",
+      "url": "https://issues.apache.org/jira/browse/HADOOP-19243",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-04",
+      "instance_id": "vscode-165239",
+      "project": "vscode",
+      "key": "165239",
+      "url": "https://github.com/microsoft/vscode/issues/165239",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-05",
+      "instance_id": "vscode-184756",
+      "project": "vscode",
+      "key": "184756",
+      "url": "https://github.com/microsoft/vscode/issues/184756",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-06",
+      "instance_id": "vscode-194856",
+      "project": "vscode",
+      "key": "194856",
+      "url": "https://github.com/microsoft/vscode/issues/194856",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-07",
+      "instance_id": "vscode-176239",
+      "project": "vscode",
+      "key": "176239",
+      "url": "https://github.com/microsoft/vscode/issues/176239",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-08",
+      "instance_id": "vscode-197169",
+      "project": "vscode",
+      "key": "197169",
+      "url": "https://github.com/microsoft/vscode/issues/197169",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-09",
+      "instance_id": "vscode-213637",
+      "project": "vscode",
+      "key": "213637",
+      "url": "https://github.com/microsoft/vscode/issues/213637",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-10",
+      "instance_id": "vscode-179826",
+      "project": "vscode",
+      "key": "179826",
+      "url": "https://github.com/microsoft/vscode/issues/179826",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-11",
+      "instance_id": "vscode-199407",
+      "project": "vscode",
+      "key": "199407",
+      "url": "https://github.com/microsoft/vscode/issues/199407",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-12",
+      "instance_id": "vscode-175190",
+      "project": "vscode",
+      "key": "175190",
+      "url": "https://github.com/microsoft/vscode/issues/175190",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-13",
+      "instance_id": "hbase-HBASE-28331",
+      "project": "hbase",
+      "key": "HBASE-28331",
+      "url": "https://issues.apache.org/jira/browse/HBASE-28331",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-14",
+      "instance_id": "hadoop-HADOOP-19306",
+      "project": "hadoop",
+      "key": "HADOOP-19306",
+      "url": "https://issues.apache.org/jira/browse/HADOOP-19306",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-15",
+      "instance_id": "vscode-174924",
+      "project": "vscode",
+      "key": "174924",
+      "url": "https://github.com/microsoft/vscode/issues/174924",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-16",
+      "instance_id": "vscode-194424",
+      "project": "vscode",
+      "key": "194424",
+      "url": "https://github.com/microsoft/vscode/issues/194424",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-17",
+      "instance_id": "vscode-180041",
+      "project": "vscode",
+      "key": "180041",
+      "url": "https://github.com/microsoft/vscode/issues/180041",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-18",
+      "instance_id": "hbase-HBASE-28252",
+      "project": "hbase",
+      "key": "HBASE-28252",
+      "url": "https://issues.apache.org/jira/browse/HBASE-28252",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-19",
+      "instance_id": "vscode-182648",
+      "project": "vscode",
+      "key": "182648",
+      "url": "https://github.com/microsoft/vscode/issues/182648",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-20",
+      "instance_id": "cassandra-CASSANDRA-18942",
+      "project": "cassandra",
+      "key": "CASSANDRA-18942",
+      "url": "https://issues.apache.org/jira/browse/CASSANDRA-18942",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-21",
+      "instance_id": "vscode-203180",
+      "project": "vscode",
+      "key": "203180",
+      "url": "https://github.com/microsoft/vscode/issues/203180",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-22",
+      "instance_id": "spark-SPARK-49927",
+      "project": "spark",
+      "key": "SPARK-49927",
+      "url": "https://issues.apache.org/jira/browse/SPARK-49927",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-23",
+      "instance_id": "vscode-204678",
+      "project": "vscode",
+      "key": "204678",
+      "url": "https://github.com/microsoft/vscode/issues/204678",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-24",
+      "instance_id": "vscode-161997",
+      "project": "vscode",
+      "key": "161997",
+      "url": "https://github.com/microsoft/vscode/issues/161997",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-25",
+      "instance_id": "vscode-216817",
+      "project": "vscode",
+      "key": "216817",
+      "url": "https://github.com/microsoft/vscode/issues/216817",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-26",
+      "instance_id": "hbase-HBASE-28529",
+      "project": "hbase",
+      "key": "HBASE-28529",
+      "url": "https://issues.apache.org/jira/browse/HBASE-28529",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-27",
+      "instance_id": "vscode-183787",
+      "project": "vscode",
+      "key": "183787",
+      "url": "https://github.com/microsoft/vscode/issues/183787",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-28",
+      "instance_id": "hbase-HBASE-28189",
+      "project": "hbase",
+      "key": "HBASE-28189",
+      "url": "https://issues.apache.org/jira/browse/HBASE-28189",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-29",
+      "instance_id": "vscode-173384",
+      "project": "vscode",
+      "key": "173384",
+      "url": "https://github.com/microsoft/vscode/issues/173384",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-30",
+      "instance_id": "hbase-HBASE-28577",
+      "project": "hbase",
+      "key": "HBASE-28577",
+      "url": "https://issues.apache.org/jira/browse/HBASE-28577",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-31",
+      "instance_id": "vscode-194672",
+      "project": "vscode",
+      "key": "194672",
+      "url": "https://github.com/microsoft/vscode/issues/194672",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-32",
+      "instance_id": "hadoop-HADOOP-18487",
+      "project": "hadoop",
+      "key": "HADOOP-18487",
+      "url": "https://issues.apache.org/jira/browse/HADOOP-18487",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-33",
+      "instance_id": "spark-SPARK-49615",
+      "project": "spark",
+      "key": "SPARK-49615",
+      "url": "https://issues.apache.org/jira/browse/SPARK-49615",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-34",
+      "instance_id": "spark-SPARK-48139",
+      "project": "spark",
+      "key": "SPARK-48139",
+      "url": "https://issues.apache.org/jira/browse/SPARK-48139",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-35",
+      "instance_id": "hbase-HBASE-28947",
+      "project": "hbase",
+      "key": "HBASE-28947",
+      "url": "https://issues.apache.org/jira/browse/HBASE-28947",
+      "t_star": null
+    },
+    {
+      "case_id": "RQ2-36",
+      "instance_id": "vscode-158824",
+      "project": "vscode",
+      "key": "158824",
+      "url": "https://github.com/microsoft/vscode/issues/158824",
+      "t_star": null
+    }
+  ]
+}

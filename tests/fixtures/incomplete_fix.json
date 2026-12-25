@@ -1,0 +1,24 @@
+{
+  "instance_id": "hbase-incomplete-fix",
+  "project": "hbase",
+  "language": "Java",
+  "mode": "rag",
+  "fix_type": "pr",
+  "ground_truth": 1,
+  "sample_weight": 1.0,
+  "is_patch_truncated": true,
+  "user_prompt": "## Bug report\n[R1] HBASE-16785. NativeAzureFsOutputStream.write() after close() throws a NullPointerException. Callers that use closeQuietly never see it. write() on a closed stream must throw IOException.\n[R2] close() races with a concurrent write. The buffer can be half-flushed and the next reader observes a short object. close() must not interleave with write().\n\n## Comments before t*\n[C1] Later comment, still before t*: the race in [R2] is the failure users hit in production. The NPE on write-after-close is real but secondary. Please fix the race, not only the NPE.\n\n## Patch\n[H1:40-68] hadoop-azure/.../NativeAzureFsOutputStream.java\nThe diff is complete for this production file. An unrelated generated file was cut off by the patch-size cap.\n40: public void write(byte[] buffer, int off, int len) throws IOException {\n48:   if (closed) {\n49:-    // falls through and NPEs on the native handle\n50:+    throw new IOException(\"stream is closed\");\n51:   }\n68: }\nclose() is not modified. Nothing in the hunk takes a lock that write() also holds, so a write already inside the native call still races with close().\n\n## Repository context\n[S1:80-96] hadoop-azure/.../AzureNativeOutputHelper.java\n80: void closeStream(NativeAzureFsOutputStream out) {\n88:   out.close();\n96: }\nUNIQUE_INCOMPLETE_CALLER AzureNativeOutputHelper.closeStream is unmodified and does not serialize close against write. It is not the bug being fixed; the missing synchronization is in the stream itself.\n",
+  "valid_evidence": {
+    "R1": null,
+    "R2": null,
+    "C1": null,
+    "H1": [
+      40,
+      68
+    ],
+    "S1": [
+      80,
+      96
+    ]
+  }
+}

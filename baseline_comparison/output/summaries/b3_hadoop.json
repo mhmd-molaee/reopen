@@ -1,0 +1,124 @@
+{
+ "baseline": "b3",
+ "project": "hadoop",
+ "model": "lr",
+ "threshold": 0.5,
+ "seed": 0,
+ "splits": {
+  "train": {
+   "n": 686,
+   "positives": 70,
+   "from": "2020-01-08 11:46:54+00:00",
+   "to": "2022-08-15 22:25:58+00:00"
+  },
+  "val": {
+   "n": 256,
+   "positives": 15,
+   "from": "2022-08-17 08:50:49+00:00",
+   "to": "2023-10-12 15:21:26+00:00"
+  },
+  "test": {
+   "n": 251,
+   "positives": 20,
+   "from": "2023-10-12 16:47:44+00:00",
+   "to": "2025-02-18 06:16:37+00:00"
+  }
+ },
+ "train_after_undersampling": {
+  "n": 140,
+  "positives": 70
+ },
+ "removed_kamei": [
+  "nd",
+  "rexp"
+ ],
+ "dropped_constant": [
+  "fix"
+ ],
+ "selected": [
+  "entropy",
+  "ndev"
+ ],
+ "aic": 186.03702105631436,
+ "intercept": -1.7950648577436923,
+ "coefficients": {
+  "entropy": 1.3959791837231954,
+  "ndev": 0.37218026610044824
+ },
+ "odds_ratios": {
+  "entropy": 4.038927489057104,
+  "ndev": 1.4508945048150828
+ },
+ "train_medians_used_for_missing": {
+  "ns": 1.0,
+  "nd": 2.0,
+  "nf": 2.0,
+  "entropy": 0.6811243063084544,
+  "la": 23.0,
+  "ld": 5.0,
+  "lt": 1968.0,
+  "fix": 1.0,
+  "ndev": 25.0,
+  "age": 92.0329475308642,
+  "nuc": 2.0,
+  "exp": 24.0,
+  "rexp": 18.5,
+  "sexp": 5.0
+ },
+ "missing_values": {
+  "ns": 1,
+  "nd": 1,
+  "nf": 1,
+  "entropy": 1,
+  "la": 1,
+  "ld": 1,
+  "lt": 1,
+  "ndev": 1,
+  "age": 1,
+  "nuc": 1,
+  "exp": 1,
+  "rexp": 1,
+  "sexp": 1
+ },
+ "size_source": {
+  "git": 1192,
+  "none": 1
+ },
+ "metrics": {
+  "val": {
+   "threshold": 0.5,
+   "precision": 0.08496732026143791,
+   "recall": 0.8666666666666667,
+   "f1": 0.15476190476190477,
+   "mcc": 0.1368616725037375,
+   "false_alarm_rate": 0.5809128630705395,
+   "auc": 0.6605809128630705,
+   "tp": 13,
+   "fp": 140,
+   "fn": 2,
+   "tn": 101,
+   "auc_roc": 0.6605809128630705,
+   "pr_auc": 0.09614750665569566
+  },
+  "test": {
+   "threshold": 0.5,
+   "precision": 0.10559006211180125,
+   "recall": 0.85,
+   "f1": 0.1878453038674033,
+   "mcc": 0.12796508844030824,
+   "false_alarm_rate": 0.6233766233766234,
+   "auc": 0.7004329004329004,
+   "tp": 17,
+   "fp": 144,
+   "fn": 3,
+   "tn": 87,
+   "auc_roc": 0.7004329004329004,
+   "pr_auc": 0.17416709785105608
+  }
+ },
+ "time_s": {
+  "fit_incl_selection": 0.9972774999914691,
+  "predict_val_test": 0.0015512999380007386,
+  "predict_per_instance": 3.0597631913229558e-06
+ }
+}

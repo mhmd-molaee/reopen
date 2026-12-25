@@ -1,0 +1,19 @@
+case_id,label,note
+RQ2-35,incorrect,'mockito-core.version' in pom.xml
+RQ2-23,correct,
+RQ2-03,incorrect,wro4j version problem. should have removed mockito-inline
+RQ2-31,correct,
+RQ2-20,incorrect,the problem was with the fact that multi test runner didn't know 1/1 meant all tests
+RQ2-28,incorrect,it isn't really a bug. it is just warning logs
+RQ2-24,incorrect,the regex matching for git status command was broken. that was not mentioned in the report
+RQ2-18,unjudgeable,there was no problem. human error
+RQ2-34,correct,"it is totally corect. commit didn't fix ""interrupt tag"""
+RQ2-11,partial,"it doubts the fact that ""screen reader receives those values"". if we are judging the entire pipeline, douting is going to be enough on getting the reopen"
+RQ2-12,incorrect,problem was removing of the inline suggestion completely.
+RQ2-19,incorrect,the height problem was not mentioned by the LLM.
+RQ2-25,incorrect,problem was transparency
+RQ2-32,correct,
+RQ2-08,unjudgeable,not an actual reopen.
+RQ2-17,incorrect,"problem was the ""queued"" text not actual result for each test"
+RQ2-05,correct,
+RQ2-09,correct,"it did doubt the fact that ""After voice chat auto-submits and speech playback is stopped, Ctrl+I must work again."""

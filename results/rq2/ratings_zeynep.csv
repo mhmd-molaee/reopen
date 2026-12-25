@@ -1,19 +1,19 @@
 case_id,label,note
-RQ2-35,,
-RQ2-23,,
-RQ2-03,,
-RQ2-31,,
-RQ2-20,,
-RQ2-28,,
-RQ2-24,,
-RQ2-18,,
-RQ2-34,,
-RQ2-11,,
-RQ2-12,,
-RQ2-19,,
-RQ2-07,,
-RQ2-26,,
-RQ2-13,,
-RQ2-21,,
-RQ2-16,,
-RQ2-15,,
+RQ2-35,incorrect,Reopened because the site build failed: four references to the removed property mockito-core.version were left in pom.xml (addendum PR #6454). The explanation only says it cannot verify the runtime Mockito classpath and the shaded test; it never mentions the leftover property or the site build.
+RQ2-23,correct,Reopened because tsserver crashed in a loop with a custom Node on Windows. The fix (PR #213960) stopped spawning Node through a shell. The explanation names this: the unquoted tsserver.js path in the shell-enabled custom-Node call is split at spaces and startup fails. The mechanism is read from the fix; the reopen comment only shows the crash loop.
+RQ2-03,incorrect,"Later record (YARN-11779, YARN-11783): Mockito 4.11.0 broke the hadoop-yarn-ui build because wro4j 1.7.9 depends on Mockito; fixed by upgrading wro4j. The explanation points to unseen test-source changes, JDK 17 results and a hadoop-hdfs-native-client CI failure. None of these is the cause."
+RQ2-31,correct,Reopen comment: Search still says 'The search results have been cleared'. The explanation names exactly this unchanged message in the search view. PR #196766 replaced that line.
+RQ2-20,incorrect,"Later record (CASSANDRA-20139): the REPEATED_TESTS variable does not work with the Docker scripts, so it was removed in favour of -t. The explanation names other problems (method selection, Ctrl+C, errexit, split check). It says the Docker scripts could not be assessed but names no failure there. Close to partial."
+RQ2-28,incorrect,"Later record (HBASE-28364): the new code logs a warning too often when a block with null type is found in L1; the fix removed the log line. The explanation predicts wrong miss counts on repeated lookups. Same method, but a different failure that the record does not mention."
+RQ2-24,incorrect,"Later record: the quick fix still failed on a fresh terminal; the maintainer said another PR (#162083) broke it, and PRs #162189 and #162327 fixed how wrapped and multi-line output is matched. The explanation only says it cannot tell whether the regex change fixes the lightbulb position. It names no failure."
+RQ2-18,unjudgeable,Process-only reopen (rule 6): 'the commit did not land on branch-3 by accident'. No technical fault in the patch is recorded. The case should not have been sampled.
+RQ2-34,partial,"The explanation is right that this commit disables the test instead of re-enabling it. The recorded reopen is about a later fix (PR #48622) that did re-enable the test and was reverted for flakiness. Flakiness appears only in the recommended fix. The analysed commit belongs to SPARK-48138, not to the fix that was reopened."
+RQ2-11,partial,"Reopen comment: the titles show on hover, but NVDA does not read them. The explanation points at this exact spot (whether the title option of setLabel reaches screen readers) but leaves it as unclear and argues against a reopen. PR #199648 fixed it in the accessibility provider."
+RQ2-12,incorrect,Reopened because a refactoring after this fix stopped inline suggestions from being registered (PR #203418 restored it). The explanation doubts whether snippetSuggestions 'none' is honoured. That setting was later confirmed to work.
+RQ2-19,incorrect,"Reopened because the cursor was still not centred: the input is 20px high but its container is 23px (PR #192017). The explanation only says neither reported condition can be confirmed. It does not say centring fails and gives no cause. Close to partial, because centring is one of the two doubts it lists."
+RQ2-07,unjudgeable,Process-only reopen (rule 6): reopened one minute after closing to track the same change for the 1.76 recovery release (PR #176304). No fault in the patch is recorded. The case should not have been sampled.
+RQ2-26,partial,"Later record: the patch dropped the 'zookeeper.' prefix, so configured client properties no longer took effect (HBASE-29248), and two tests broke because the connection is not yet set up when they use it (HBASE-28554). The explanation has the right area (configured properties not reaching a ZooKeeper client) but blames one unconverted caller, ZKUtil.waitForBaseZNode, which neither follow-up mentions or changes."
+RQ2-13,incorrect,"Later record: after the version change the Hadoop mini cluster failed with NoClassDefFoundError org/junit/Assert (MAPREDUCE-7471), fixed by patching the Hadoop scripts and removing old tarballs. The explanation says the old ClassCastException remains because the RPC engine setting was not changed. The record does not support that. It is right only that the version change was not enough."
+RQ2-21,correct,"Reopened because common file URIs still did not work. PR #203377 enabled URIs without an authority. The explanation names this exact check: the empty authority of file:/// is rejected. The follow-up also stopped URIs being rewritten to relative paths, which the explanation does not mention."
+RQ2-16,partial,"Reopen comment: 'There's still a case that's not covered', and the cue kept playing. The explanation notes that only the no-results and cannot-continue branches stop the cue, and that the reported response may not reach them. This is the right spot, but it is left as unclear and no failing case is named."
+RQ2-15,partial,"Reopened because the code did not react to configuration changes (PR #175261 added the listener). The explanation lists the settings-change case and the missing configuration-change handlers as unclear. It does not claim a failure, and its main doubt is the focus listener."
